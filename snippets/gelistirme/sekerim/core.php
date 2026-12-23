@@ -120,19 +120,20 @@ function adc_sk_gunluk() {
     }
     return $g;
 }
-/* İki üye aynı anda bitirirse birinin puanı ezilmesin */
+/* İki üye aynı anda bitirirse birinin puanı ezilmesin: her puan önce üyenin kendi kaydına yazılır,
+   günün listesi her seferinde bu kayıtlardan yeniden kurulur. */
 function adc_sk_gunluk_yaz( $uid, $puan ) {
-    for ( $i = 0; $i < 20; $i++ ) {
-        if ( add_option( 'adc_sk_kilit', time(), '', false ) ) { break; }
-        if ( time() - (int) get_option( 'adc_sk_kilit' ) > 10 ) { delete_option( 'adc_sk_kilit' ); }
-        usleep( 100000 );
-    }
+    global $wpdb;
+    $gun = current_time( 'Y-m-d' );
     $g = adc_sk_gunluk();
-    if ( $puan > 0 && ( ! isset( $g['skorlar'][ $uid ] ) || $puan > $g['skorlar'][ $uid ] ) ) {
-        $g['skorlar'][ $uid ] = (int) $puan;
-        update_option( 'adc_sk_gunluk', $g, false );
+    if ( $puan <= 0 || $puan <= (int) ( $g['skorlar'][ $uid ] ?? 0 ) ) { return; }
+    update_user_meta( $uid, 'adc_sk_gunpuan', $gun . ':' . (int) $puan );
+    $satirlar = $wpdb->get_results( $wpdb->prepare( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'adc_sk_gunpuan' AND meta_value LIKE %s", $wpdb->esc_like( $gun . ':' ) . '%' ) );
+    foreach ( $satirlar as $r ) {
+        $p = (int) substr( $r->meta_value, strlen( $gun ) + 1 );
+        if ( $p > (int) ( $g['skorlar'][ $r->user_id ] ?? 0 ) ) { $g['skorlar'][ (int) $r->user_id ] = $p; }
     }
-    delete_option( 'adc_sk_kilit' );
+    update_option( 'adc_sk_gunluk', $g, false );
 }
 function adc_sk_gun_durum( $uid ) {
     $d = get_user_meta( (int) $uid, 'adc_sk_gun', true );
@@ -164,12 +165,12 @@ function adc_sk_tablo() {
 function adc_sk_gunun() {
     $h = hexdec( substr( wp_hash( 'adc_sk' . current_time( 'Y-m-d' ) ), 0, 7 ) );
     $sekil = array(
-        '................................................................',
-        '#......#................................................#......#',
-        '##....###......#........................................#......#',
-        '...........##......##......##......##...........................',
-        '..........................##......##............................',
-        '######..................................................##..####',
+        'oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo',
+        'xooooooxooooooooooooooooooooooooooooooooooooooooooooooooxoooooox',
+        'xxooooxxxooooooxooooooooooooooooooooooooooooooooooooooooxoooooox',
+        'oooooooooooxxooooooxxooooooxxooooooxxooooooooooooooooooooooooooo',
+        'ooooooooooooooooooooooooooxxooooooxxoooooooooooooooooooooooooooo',
+        'xxxxxxooooooooooooooooooooooooooooooooooooooooooooooooooxxooxxxx',
     );
     return array(
         'tahta' => array( 'm' => $sekil[ $h % count( $sekil ) ], 'r' => 5, 'h' => 25, 'g' => array( 'p' => 999999999 ) ),

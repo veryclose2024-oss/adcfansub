@@ -1,6 +1,6 @@
 const m=require('./motor.js'), cp=require('child_process');
 let R=1; const r=n=>{R=(R*16807)%2147483647;return R%n;};
-function tahta(){ let s=''; for(let i=0;i<64;i++){const t=r(100); s+= t<5?'#':t<15?'j':t<19?'J':t<24?'i':t<27?'b':t<31?'k':t<33?'K':'.';} return {m:s,r:3+r(4),h:30+r(20),g:{j:1,c:[[r(3),10+r(30)]]}}; }
+function tahta(){ let s=''; for(let i=0;i<64;i++){const t=r(100); s+= t<5?'x':t<15?'j':t<19?'J':t<24?'i':t<27?'b':t<31?'k':t<33?'K':'o';} return {m:s,r:3+r(4),h:30+r(20),g:{j:1,c:[[r(3),10+r(30)]]}}; }
 const tests=[], js=[]; let moves=0, sp={};
 for(let n=0;n<+process.argv[2]||0;n++){
   const b=tahta(), seed=r(2000000000), pm=r(3)===0, g=m.yeni(b,seed), ml=[];

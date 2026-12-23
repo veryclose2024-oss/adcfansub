@@ -10,7 +10,7 @@ SK.motor = (function(){
     var i, h, d;
     for (i = 0; i < H; i++) {
       h = b.m.charAt(i);
-      g.bos[i] = h === '#' ? 1 : 0; g.j[i] = (h === 'j' || h === 'b') ? 1 : (h === 'J' ? 2 : 0);
+      g.bos[i] = h === 'x' ? 1 : 0; g.j[i] = (h === 'j' || h === 'b') ? 1 : (h === 'J' ? 2 : 0);
       g.buz[i] = (h === 'i' || h === 'b') ? 1 : 0; g.kutu[i] = h === 'k' ? 1 : (h === 'K' ? 2 : 0);
       g.c[i] = -1; g.o[i] = 0; g.id[i] = 0;
     }

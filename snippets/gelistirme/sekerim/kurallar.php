@@ -21,7 +21,7 @@ class ADC_SK_Oyun {
         $this->hedef = $b['g'];
         for ( $i = 0; $i < 64; $i++ ) {
             $h = $b['m'][ $i ];
-            $this->bos[ $i ]  = '#' === $h ? 1 : 0;
+            $this->bos[ $i ]  = 'x' === $h ? 1 : 0;
             $this->j[ $i ]    = ( 'j' === $h || 'b' === $h ) ? 1 : ( 'J' === $h ? 2 : 0 );
             $this->buz[ $i ]  = ( 'i' === $h || 'b' === $h ) ? 1 : 0;
             $this->kutu[ $i ] = 'k' === $h ? 1 : ( 'K' === $h ? 2 : 0 );

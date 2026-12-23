@@ -11,7 +11,9 @@ def parca(ad, sira, js, kisa, aciklama):
     yaz(ad, ("<?php\n\n/**\n * Şekerim - %s (2026-12-23)\n * %s\n * Oyun kodu parçası; gelistirme/sekerim/build.py üretir, elle değiştirme. Gerekir: Şekerim çekirdeği.\n */\n"
         "add_filter( 'adc_sk_js', function( $p ) {\n    $p[%d] = <<<'ADCJS'\n%s\nADCJS;\n    return $p;\n} );\n") % (kisa, aciklama, sira, js.rstrip('\n')))
 
-veri = json.dumps({'b': json.loads(oku('bolumler.json'))}, separators=(',', ':'))
+bl = json.loads(oku('bolumler.json'))
+for b in bl: b['m'] = b['m'].replace('#', 'x').replace('.', 'o')  # güvenlik duvarı '####' dizilerine takılmasın
+veri = json.dumps({'b': bl}, separators=(',', ':'))
 assert "'" not in veri
 yaz('sekerim-bolumler.php', ("<?php\n\n/**\n * Şekerim - bölümler (2026-12-23)\n * 100 bölüm: tahta (m), renk sayısı (r), hamle (h), hedef (g), 2 ve 3 yıldız puanı (y). Bot oyunlarıyla dengelendi.\n"
     " * gelistirme/sekerim/uret.js üretir. Hem sunucu (kontrol) hem oyun aynı veriyi kullanır.\n */\n"

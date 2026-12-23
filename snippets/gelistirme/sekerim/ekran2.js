@@ -298,7 +298,7 @@
       if (o2 >= 1) { O.yazi.splice(i, 1); continue; }
       var bb = h*.55*yz.b*(o2 < .2 ? .5 + o2*2.5 : 1);
       x.globalAlpha = o2 > .7 ? (1-o2)/.3 : 1;
-      x.font = '900 ' + Math.round(bb) + 'px system-ui,sans-serif';
+      x.font = '900 ' + Math.round(bb) + 'px Segoe UI,Roboto,sans-serif';
       x.lineWidth = bb*.22; x.lineJoin = 'round'; x.strokeStyle = '#fff';
       var tx = Math.max(x.measureText(yz.s).width/2 + 4, Math.min(O.w - x.measureText(yz.s).width/2 - 4, (yz.x+.5)*h)), ty = (yz.y+.5)*h - o2*h*.9;
       x.strokeText(yz.s, tx, ty); x.fillStyle = '#e0187a'; x.fillText(yz.s, tx, ty);
