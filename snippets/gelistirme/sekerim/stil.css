@@ -1,6 +1,6 @@
 .adc-sk{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:#2b1246;font:14px/1.45 Segoe UI,Roboto,Helvetica,sans-serif;color:#3a1c57;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .adc-sk *{box-sizing:border-box}
-.adc-sk .pencere{position:relative;width:100%;max-width:480px;height:100%;max-height:860px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#ffe4f4 0%,#f0e4ff 55%,#dff2ff 100%)}
+.adc-sk .pencere{position:relative;width:100%;max-width:480px;height:100%;max-height:860px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(circle at 12% 22%,rgba(255,255,255,.75) 0 14px,rgba(255,255,255,0) 46px),radial-gradient(circle at 88% 36%,rgba(255,255,255,.6) 0 8px,rgba(255,255,255,0) 34px),radial-gradient(ellipse 75% 26% at 0% 100%,#7fe0a8 0 98%,rgba(0,0,0,0) 100%),radial-gradient(ellipse 80% 32% at 100% 100%,#58cf9a 0 98%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#8fe3ff 0%,#c9f0ff 34%,#f6d9ff 70%,#ffc6e4 100%)}
 .adc-sk .ust{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:rgba(255,255,255,.75);border-bottom:2px solid #0000ee}
 .adc-sk .ust b{flex:1;font-size:17px;color:#c2187a;letter-spacing:.3px}
 .adc-sk .ic{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 12px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
@@ -36,7 +36,7 @@
 .adc-sk .secim{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .adc-sk .secim .sec{background:#0000ee;color:#fff}
 .adc-sk .hud{display:flex;gap:6px;align-items:stretch;padding:7px 8px 0}
-.adc-sk .hud>div{background:#fff;border:2px solid #0000ee;border-radius:11px;padding:3px 8px;text-align:center;line-height:1.2}
+.adc-sk .hud>div{background:linear-gradient(180deg,#fff,#ffe9f6);box-shadow:0 3px 0 rgba(0,0,200,.3),inset 0 2px 0 #fff;border:2px solid #0000ee;border-radius:11px;padding:3px 8px;text-align:center;line-height:1.2}
 .adc-sk .hud .h b{display:block;font-size:22px;color:#c2187a}
 .adc-sk .hud .hedef{flex:1;display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700}
 .adc-sk .hedef i{font-style:normal;display:flex;align-items:center;gap:3px}
@@ -49,6 +49,9 @@
 .adc-sk .bar s.dolu{color:#ffb300}
 .adc-sk .alan{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
 .adc-sk .alan canvas{touch-action:none;display:block}
+.adc-sk .yigin{position:relative}
+.adc-sk .yigin .zemin{position:absolute;left:0;top:0}
+.adc-sk .yigin canvas+canvas{position:relative}
 .adc-sk .alt{display:flex;align-items:center;gap:8px;padding:4px 10px calc(8px + env(safe-area-inset-bottom))}
 .adc-sk .alt canvas{width:54px;height:54px}
 .adc-sk .alt .soz{flex:1;font-size:12.5px;font-weight:600;line-height:1.25}

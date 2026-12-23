@@ -48,7 +48,7 @@
     O.hud.innerHTML = '<div class="h">Hamle<b></b></div><div class="hedef"></div><div class="p">Puan<b></b></div>';
     if (mod === 'bolum') { O.bar = el('div', 'bar', '<i></i>'); var y = [0, b.y[0], b.y[1]], en = b.y[1]*1.15; y.forEach(function(v, s){ var e = el('s', '', '★'); e.style.left = (s ? v/en*100 : 6) + '%'; e.v = v; O.bar.appendChild(e); }); O.en = en; p.appendChild(O.bar); }
     var alan = el('div', 'alan'); p.appendChild(alan);
-    O.cv = el('canvas'); O.cv.setAttribute('aria-label', 'Şeker tahtası'); alan.appendChild(O.cv); O.x = O.cv.getContext('2d'); O.alan = alan;
+    var yig = el('div', 'yigin'); alan.appendChild(yig); O.zc = el('canvas', 'zemin'); yig.appendChild(O.zc); O.cv = el('canvas'); O.cv.setAttribute('aria-label', 'Şeker tahtası'); yig.appendChild(O.cv); O.x = O.cv.getContext('2d'); O.alan = alan;
     var alt = el('div', 'alt'); p.appendChild(alt);
     O.mk = el('canvas'); O.mk.width = O.mk.height = 108; alt.appendChild(O.mk); SK.maskotCiz(O.mk, 0);
     O.soz = el('div', 'soz'); alt.appendChild(O.soz);
@@ -84,7 +84,7 @@
     if (!O) return;
     var w = Math.min(O.alan.clientWidth - 8, O.alan.clientHeight - 4, 472), dpr = Math.min(1.6, window.devicePixelRatio || 1);
     w = Math.max(240, w);
-    O.w = w; O.h = w / 8;
+    O.w = w; O.h = w / 8; zeminAn = '';
     O.cv.style.width = O.cv.style.height = w + 'px';
     O.cv.width = O.cv.height = Math.round(w * dpr);
     O.dpr = dpr;
@@ -124,7 +124,7 @@
 
   /* ---------- dokunma ---------- */
   function hucre(e){
-    var r = O.cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / (r.width/8)), y = Math.floor((e.clientY - r.top) / (r.height/8));
+    var r = O.cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left - r.width*.025) / (r.width*.95/8)), y = Math.floor((e.clientY - r.top - r.height*.025) / (r.height*.95/8));
     return x < 0 || y < 0 || x > 7 || y > 7 ? -1 : y*8 + x;
   }
   function mesgul(){ return !O || O.anim || O.sira.length || O.g.bitti; }
@@ -196,7 +196,7 @@
       }
     }
     if (e.t === 'kar') soyle('Hamle kalmadı, tahtayı karıştırdım 🔀');
-    if (e.t === 'don' && e.yagmur) { soyle('ŞEKER YAĞMURU! 🌈'); yaz('Şeker Yağmuru!', 3.5, 3, 1.5); SK.ses('guclu'); }
+    if (e.t === 'don' && e.yagmur) { soyle('Kalan hamlelerin şeker yağmuruna dönüştü! 🌈'); yaz('Şeker Yağmuru!', 3.5, 3, 1.5); SK.ses('guclu'); }
     O.anim = a;
     return true;
   }
@@ -220,14 +220,31 @@
   }
 
   function yumusak(k){ return k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2; }
+  var zeminAn = '';
   function zemin(x, g, h){
-    var i, X, Y, koz = SK.veriAl().koz;
-    var renk = koz.gece ? ['#2a1b4f','#33215e'] : koz.altin ? ['#fff0b8','#ffe795'] : ['#ffffff','#f4ecff'];
+    var i, X, Y, koz = SK.veriAl().koz, an = g.bos.join('') + O.cv.width + (koz.gece ? 'g' : koz.altin ? 'a' : '');
+    /* tahtanın çerçevesi ve kareleri değişmez: alttaki ayrı tuvale bir kez çizilir, her karede yeniden boyanmaz */
+    if (an !== zeminAn) {
+      zeminAn = an; O.zc.width = O.zc.height = O.cv.width; O.zc.style.width = O.zc.style.height = O.cv.style.width;
+      var z = O.zc.getContext('2d'); z.scale(O.dpr, O.dpr);
+      var renk = koz.gece ? ['#1d1440','#261b50','#8f7bff'] : koz.altin ? ['#b98a1e','#c99a2c','#ffe27a'] : ['#4d55a6','#5a63b8','#ffffff'];
+      var kat = function(pay, boya){ z.fillStyle = boya; for (var n = 0; n < 64; n++) if (!g.bos[n]) { kose(z, (n%8)*h - pay, (n>>3)*h - pay, h + pay*2, h + pay*2, h*.24 + pay); z.fill(); } };
+      z.save(); z.translate(O.w*.025, O.w*.025); z.scale(.95, .95);
+      kat(h*.17, 'rgba(40,20,90,.35)'); kat(h*.12, renk[2]); kat(h*.04, renk[0]);
+      for (i = 0; i < 64; i++) {
+        if (g.bos[i]) continue;
+        X = (i%8)*h; Y = (i>>3)*h;
+        z.fillStyle = renk[(i%8 + (i>>3)) % 2]; kose(z, X + 1, Y + 1, h - 2, h - 2, h*.2); z.fill();
+        z.fillStyle = 'rgba(255,255,255,.09)'; z.fillRect(X + h*.14, Y + 2, h*.72, h*.07);
+      }
+      z.restore();
+    }
     for (i = 0; i < 64; i++) {
-      if (g.bos[i]) continue;
+      if (!g.j[i]) continue;
       X = (i%8)*h; Y = (i>>3)*h;
-      x.fillStyle = renk[(i%8 + (i>>3)) % 2]; x.fillRect(X, Y, h + .5, h + .5);
-      if (g.j[i]) { x.fillStyle = g.j[i] > 1 ? '#ff5fb0' : '#ffb3dc'; kose(x, X+1.5, Y+1.5, h-3, h-3, h*.22); x.fill(); x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(X+h*.18, Y+h*.1, h*.3, h*.07); }
+      x.fillStyle = g.j[i] > 1 ? '#ff2f9e' : '#ff8fd0'; kose(x, X+1.5, Y+1.5, h-3, h-3, h*.24); x.fill();
+      x.strokeStyle = '#ffd6ee'; x.lineWidth = 2; x.stroke();
+      x.fillStyle = 'rgba(255,255,255,.6)'; kose(x, X+h*.14, Y+h*.09, h*.42, h*.1, h*.05); x.fill();
     }
   }
   function kose(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a+r, b); x.arcTo(a+w, b, a+w, b+h, r); x.arcTo(a+w, b+h, a, b+h, r); x.arcTo(a, b+h, a, b, r); x.arcTo(a, b, a+w, b, r); x.closePath(); }
@@ -238,7 +255,7 @@
   }
   function seker(x, c, o, X, Y, h, ol){
     if (c === -1) return;
-    var img = SK.seker(c < 0 ? 0 : c, o, Math.round(h*O.dpr)), b = h*(ol || 1);
+    var img = SK.seker(c < 0 ? 0 : c, o, Math.round(h*.95*O.dpr)), b = h*(ol || 1); // tahta %95 çizildiği için resim birebir piksel
     x.drawImage(img, X + (h-b)/2, Y + (h-b)/2, b, b);
   }
   function ciz(t){
@@ -249,6 +266,7 @@
     x.setTransform(O.dpr, 0, 0, O.dpr, 0, 0);
     x.clearRect(0, 0, O.w, O.w);
     if (t - O.sars < 220) { s = (1 - (t - O.sars)/220)*3; x.translate(Math.sin(t*.09)*s, Math.cos(t*.11)*s); }
+    x.translate(O.w*.025, O.w*.025); x.scale(.95, .95);
     zemin(x, g, h);
     for (i = 0; i < 64; i++) {
       X = (i%8)*h; Y = (i>>3)*h;
