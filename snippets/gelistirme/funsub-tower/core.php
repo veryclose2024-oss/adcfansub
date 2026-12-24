@@ -221,8 +221,9 @@ add_action( 'wp_ajax_adc_ft_bitti', function() {
     $olen    = absint( $_POST['oldurulen'] ?? 0 );
     $can     = min( 29, absint( $_POST['can'] ?? 0 ) );
     $enfazla = 'sonsuz' === $mod ? 200 : ( 'gunluk' === $mod ? 12 : $ay['dalga'][ $bolum ] );
-    // Makul sınırlar: 3x hızda bile bir dalga en az birkaç saniye sürer
-    if ( $dalga < 1 || $dalga > $enfazla || $olen > $dalga * 90 || time() - (int) $b['t'] < $dalga * 4 || ( $kazandi && ( $dalga !== $enfazla || $can < 1 ) ) ) { $olmaz(); }
+    // Makul sınırlar. Sonsuz'da dalgalar büyüdükçe kalabalık kareyle artar (60. dalgada toplam ~10.000 düşman,
+    // patronların çağırdıkları hariç); eski "dalga x 90" sınırı yüksek skorları reddediyordu (2026-12-24).
+    if ( $dalga < 1 || $dalga > $enfazla || $olen > $dalga * $dalga * 10 + $dalga * 90 + 500 || time() - (int) $b['t'] < $dalga * 2 || ( $kazandi && ( $dalga !== $enfazla || $can < 1 ) ) ) { $olmaz(); }
 
     $mesaj = array();
     $k = adc_ft_kayit( $uid );
