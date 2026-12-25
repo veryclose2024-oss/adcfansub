@@ -48,7 +48,7 @@
       .then(function(j){ if (j && j.success) { if (cb) cb(j.data); } else if (hata) hata(j && j.data); }).catch(function(){ if (hata) hata(); });
   }
   E.istek = istek;
-  function planla(ms){ clearTimeout(gonderZaman); gonderZaman = setTimeout(gonder, ms == null ? 1200 : ms); }
+  function planla(ms){ clearTimeout(gonderZaman); gonderZaman = setTimeout(gonder, ms == null ? 2500 : ms); }
   function gonder(){
     if (!E.D || !E.D.uid || E.ucan || !E.kuyruk.length) return;
     var paket = E.kuyruk.splice(0, 150);
@@ -77,7 +77,7 @@
     E.kuyruk.push([t].concat(a));
     var yeniSev = M.sev(E.S.xp);
     if (yeniSev > oncekiSev) { seviyeKutla(oncekiSev, yeniSev); }
-    planla(E.kuyruk.length > 60 ? 0 : 1200);
+    planla(E.kuyruk.length > 60 ? 0 : 2500);
     return true;
   }
   E.yap = function(a){ var r = yap(a); if (r) tazele(); return r; };
