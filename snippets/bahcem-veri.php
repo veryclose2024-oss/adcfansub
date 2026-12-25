@@ -1,0 +1,178 @@
+<?php
+
+/**
+ * Bahçem - veri (2026-12-25)
+ * Bütün sayılar ve adlar burada: ekinler, hayvanlar, atölyeler, süsler, aletler, köylüler, hikâye, görevler.
+ * Sunucu da tarayıcı da aynı listeyi kullanır; bir fiyatı burada değiştirmek yeter.
+ * Gerekir: Bahçem çekirdeği. Önek adc_bh_.
+ */
+function adc_bh_veri() {
+    static $v = null;
+    if ( null !== $v ) { return $v; }
+    $v = array(
+        // id => ad, süre (sn, sulanmış geçen süre), tohum fiyatı, satış, xp, seviye, çizim şekli, renk, renk2
+        'ekin' => array(
+            'turp'    => array( 'ad' => 'Turp',          'sure' => 30,    'tohum' => 2,   'deger' => 4,    'xp' => 2,   'sev' => 1,  'sekil' => 'kok',    'r' => '#ff4f8b', 'r2' => '#ffd9e6' ),
+            'marul'   => array( 'ad' => 'Marul',         'sure' => 60,    'tohum' => 4,   'deger' => 9,    'xp' => 3,   'sev' => 1,  'sekil' => 'yaprak', 'r' => '#8fe06a', 'r2' => '#d8ffb8' ),
+            'havuc'   => array( 'ad' => 'Havuç',         'sure' => 180,   'tohum' => 8,   'deger' => 20,   'xp' => 6,   'sev' => 2,  'sekil' => 'kok',    'r' => '#ff8a1f', 'r2' => '#ffc27a' ),
+            'bugday'  => array( 'ad' => 'Buğday',        'sure' => 300,   'tohum' => 10,  'deger' => 26,   'xp' => 8,   'sev' => 3,  'sekil' => 'basak',  'r' => '#f4c542', 'r2' => '#fff0a8' ),
+            'cilek'   => array( 'ad' => 'Çilek',         'sure' => 600,   'tohum' => 20,  'deger' => 55,   'xp' => 14,  'sev' => 5,  'sekil' => 'cali',   'r' => '#ff2e4d', 'r2' => '#ffe14d' ),
+            'patates' => array( 'ad' => 'Patates',       'sure' => 1200,  'tohum' => 30,  'deger' => 90,   'xp' => 22,  'sev' => 7,  'sekil' => 'kok',    'r' => '#c99a5b', 'r2' => '#f0d3a0' ),
+            'domates' => array( 'ad' => 'Domates',       'sure' => 2400,  'tohum' => 45,  'deger' => 150,  'xp' => 34,  'sev' => 9,  'sekil' => 'cali',   'r' => '#ff4030', 'r2' => '#ff9a80' ),
+            'misir'   => array( 'ad' => 'Mısır',         'sure' => 3600,  'tohum' => 60,  'deger' => 210,  'xp' => 45,  'sev' => 11, 'sekil' => 'uzun',   'r' => '#ffd21f', 'r2' => '#fff3a0' ),
+            'biber'   => array( 'ad' => 'Biber',         'sure' => 7200,  'tohum' => 90,  'deger' => 340,  'xp' => 70,  'sev' => 13, 'sekil' => 'cali',   'r' => '#1fbf4f', 'r2' => '#9dffb0' ),
+            'kabak'   => array( 'ad' => 'Bal Kabağı',    'sure' => 14400, 'tohum' => 150, 'deger' => 600,  'xp' => 120, 'sev' => 16, 'sekil' => 'balkabagi', 'r' => '#ff7a00', 'r2' => '#ffb45a' ),
+            'aycicek' => array( 'ad' => 'Ayçiçeği',      'sure' => 21600, 'tohum' => 200, 'deger' => 850,  'xp' => 160, 'sev' => 19, 'sekil' => 'cicek',  'r' => '#ffd000', 'r2' => '#7a4a1e' ),
+            'lavanta' => array( 'ad' => 'Lavanta',       'sure' => 28800, 'tohum' => 260, 'deger' => 1100, 'xp' => 200, 'sev' => 22, 'sekil' => 'basak',  'r' => '#a86bff', 'r2' => '#dcc4ff' ),
+            'karpuz'  => array( 'ad' => 'Karpuz',        'sure' => 43200, 'tohum' => 350, 'deger' => 1600, 'xp' => 280, 'sev' => 25, 'sekil' => 'balkabagi', 'r' => '#1f9e44', 'r2' => '#7be08a' ),
+            'gul'     => array( 'ad' => 'Gül',           'sure' => 64800, 'tohum' => 500, 'deger' => 2400, 'xp' => 380, 'sev' => 28, 'sekil' => 'cicek',  'r' => '#ff3d7f', 'r2' => '#ffb3cf' ),
+            'yildiz'  => array( 'ad' => 'Yıldız Meyvesi', 'sure' => 86400, 'tohum' => 800, 'deger' => 4200, 'xp' => 600, 'sev' => 32, 'sekil' => 'yildiz', 'r' => '#6ee7ff', 'r2' => '#fff7a8' ),
+        ),
+        // Hayvan ürünleri, atölye ürünleri, malzemeler
+        'urun' => array(
+            'yumurta' => array( 'ad' => 'Yumurta',      'deger' => 60,   'r' => '#fff6dc', 'sekil' => 'yumurta' ),
+            'sut'     => array( 'ad' => 'Süt',          'deger' => 420,  'r' => '#f4f8ff', 'sekil' => 'sise' ),
+            'yun'     => array( 'ad' => 'Yün',          'deger' => 700,  'r' => '#f1e9ff', 'sekil' => 'yumak' ),
+            'bal'     => array( 'ad' => 'Bal',          'deger' => 1500, 'r' => '#ffb300', 'sekil' => 'kavanoz' ),
+            'un'      => array( 'ad' => 'Un',           'deger' => 130,  'r' => '#f7f1e3', 'sekil' => 'cuval' ),
+            'ekmek'   => array( 'ad' => 'Ekmek',        'deger' => 400,  'r' => '#d9953f', 'sekil' => 'ekmek' ),
+            'kek'     => array( 'ad' => 'Çilekli Kek',  'deger' => 620,  'r' => '#ff9ec4', 'sekil' => 'kek' ),
+            'recel'   => array( 'ad' => 'Reçel',        'deger' => 300,  'r' => '#d7263d', 'sekil' => 'kavanoz' ),
+            'salca'   => array( 'ad' => 'Salça',        'deger' => 950,  'r' => '#b3361f', 'sekil' => 'kavanoz' ),
+            'peynir'  => array( 'ad' => 'Peynir',       'deger' => 1400, 'r' => '#ffd84a', 'sekil' => 'peynir' ),
+            'kazak'   => array( 'ad' => 'Kazak',        'deger' => 3300, 'r' => '#ff2bd6', 'sekil' => 'kazak' ),
+            'sabun'   => array( 'ad' => 'Lavanta Sabunu', 'deger' => 2300, 'r' => '#c59bff', 'sekil' => 'sabun' ),
+            'pasta'   => array( 'ad' => 'Şenlik Pastası', 'deger' => 3900, 'r' => '#ff6fae', 'sekil' => 'pasta' ),
+            'gubre'   => array( 'ad' => 'Gübre',        'deger' => 15,   'r' => '#7a5230', 'sekil' => 'cuval', 'malzeme' => 1 ),
+            'odun'    => array( 'ad' => 'Odun',         'deger' => 8,    'r' => '#a8713f', 'sekil' => 'odun',  'malzeme' => 1 ),
+            'tas'     => array( 'ad' => 'Taş',          'deger' => 8,    'r' => '#aab2c5', 'sekil' => 'tas',   'malzeme' => 1 ),
+        ),
+        'hayvan' => array(
+            'tavuk' => array( 'ad' => 'Tavuk', 'fiyat' => 150,  'sev' => 4,  'yem' => array( 'bugday' => 1 ),  'urun' => 'yumurta', 'sure' => 1800,  'xp' => 10,  'max' => 4 ),
+            'inek'  => array( 'ad' => 'İnek',  'fiyat' => 1200, 'sev' => 10, 'yem' => array( 'misir' => 1 ),   'urun' => 'sut',     'sure' => 7200,  'xp' => 60,  'max' => 4 ),
+            'koyun' => array( 'ad' => 'Koyun', 'fiyat' => 2500, 'sev' => 15, 'yem' => array( 'marul' => 3 ),   'urun' => 'yun',     'sure' => 14400, 'xp' => 110, 'max' => 4 ),
+            'ari'   => array( 'ad' => 'Arı Kovanı', 'fiyat' => 4500, 'sev' => 20, 'yem' => array( 'aycicek' => 1 ), 'urun' => 'bal', 'sure' => 21600, 'xp' => 180, 'max' => 4 ),
+        ),
+        'atolye' => array(
+            'degirmen' => array( 'ad' => 'Değirmen',      'fiyat' => 500,  'odun' => 4,  'tas' => 2,  'sev' => 6 ),
+            'firin'    => array( 'ad' => 'Taş Fırın',     'fiyat' => 1500, 'odun' => 6,  'tas' => 10, 'sev' => 8 ),
+            'kazan'    => array( 'ad' => 'Reçel Kazanı',  'fiyat' => 2200, 'odun' => 12, 'tas' => 8,  'sev' => 12 ),
+            'mandira'  => array( 'ad' => 'Mandıra',       'fiyat' => 3500, 'odun' => 18, 'tas' => 14, 'sev' => 14 ),
+            'tezgah'   => array( 'ad' => 'Dokuma Tezgahı', 'fiyat' => 6000, 'odun' => 30, 'tas' => 16, 'sev' => 18 ),
+        ),
+        'tarif' => array(
+            'un'     => array( 'yer' => 'degirmen', 'girdi' => array( 'bugday' => 3 ), 'sure' => 300,   'xp' => 20 ),
+            'ekmek'  => array( 'yer' => 'firin',    'girdi' => array( 'un' => 2 ), 'sure' => 1200,  'xp' => 60 ),
+            'kek'    => array( 'yer' => 'firin',    'girdi' => array( 'un' => 1, 'yumurta' => 1, 'cilek' => 2 ), 'sure' => 2700, 'xp' => 100 ),
+            'pasta'  => array( 'yer' => 'firin',    'girdi' => array( 'un' => 3, 'yumurta' => 2, 'sut' => 1, 'cilek' => 4 ), 'sure' => 21600, 'xp' => 500 ),
+            'recel'  => array( 'yer' => 'kazan',    'girdi' => array( 'cilek' => 3 ), 'sure' => 1800,  'xp' => 50 ),
+            'salca'  => array( 'yer' => 'kazan',    'girdi' => array( 'domates' => 4 ), 'sure' => 3600, 'xp' => 120 ),
+            'peynir' => array( 'yer' => 'mandira',  'girdi' => array( 'sut' => 2 ), 'sure' => 7200,  'xp' => 180 ),
+            'sabun'  => array( 'yer' => 'mandira',  'girdi' => array( 'lavanta' => 1, 'sut' => 1 ), 'sure' => 7200, 'xp' => 220 ),
+            'kazak'  => array( 'yer' => 'tezgah',   'girdi' => array( 'yun' => 3 ), 'sure' => 14400, 'xp' => 350 ),
+        ),
+        // Süsler: güzellik puanı; akce ya da cig ile. 'ozel' = dükkânda satılmaz (dostluk ödülü / gezgin tüccar)
+        'sus' => array(
+            'cit'      => array( 'ad' => 'Beyaz Çit',     'akce' => 60,    'guzel' => 4 ),
+            'mantar'   => array( 'ad' => 'Benekli Mantar', 'akce' => 90,   'guzel' => 6 ),
+            'saksi'    => array( 'ad' => 'Çiçek Saksısı', 'akce' => 150,   'guzel' => 10 ),
+            'tasyol'   => array( 'ad' => 'Taş Yol',       'akce' => 220,   'guzel' => 13 ),
+            'fener'    => array( 'ad' => 'Fener',         'akce' => 400,   'guzel' => 22 ),
+            'bank'     => array( 'ad' => 'Bahçe Bankı',   'akce' => 700,   'guzel' => 34 ),
+            'korkuluk' => array( 'ad' => 'Güler Korkuluk', 'akce' => 1100, 'guzel' => 50 ),
+            'kuyu'     => array( 'ad' => 'Dilek Kuyusu',  'akce' => 1800,  'guzel' => 75 ),
+            'kedievi'  => array( 'ad' => 'Kedi Evi',      'akce' => 2600,  'guzel' => 100 ),
+            'kemer'    => array( 'ad' => 'Gül Kemeri',    'akce' => 4000,  'guzel' => 140 ),
+            'havuz'    => array( 'ad' => 'Nilüfer Havuzu', 'akce' => 6500, 'guzel' => 210 ),
+            'sakura'   => array( 'ad' => 'Kiraz Ağacı',   'akce' => 10000, 'guzel' => 300 ),
+            'ceshme'   => array( 'ad' => 'Mermer Çeşme',  'akce' => 16000, 'guzel' => 450 ),
+            'degsus'   => array( 'ad' => 'Rüzgâr Gülü',   'akce' => 28000, 'guzel' => 700 ),
+            'altinkedi' => array( 'ad' => 'Altın Kedi Heykeli', 'akce' => 90000, 'guzel' => 2000 ),
+            'kopru'    => array( 'ad' => 'Gökkuşağı Köprüsü', 'akce' => 250000, 'guzel' => 5000 ),
+            'cuce'     => array( 'ad' => 'Bahçe Cücesi',  'cig' => 6,      'guzel' => 80 ),
+            'salincak' => array( 'ad' => 'Salıncak',      'cig' => 15,     'guzel' => 190 ),
+            'flama'    => array( 'ad' => 'Şenlik Flaması', 'cig' => 25,    'guzel' => 320 ),
+            'kristal'  => array( 'ad' => 'Ay Kristali',   'cig' => 40,     'guzel' => 550, 'ozel' => 'tuccar' ),
+            'h_nine'   => array( 'ad' => 'Nine\'nin Sallanan Koltuğu', 'guzel' => 260, 'ozel' => 'nine' ),
+            'h_fikri'  => array( 'ad' => 'Dev Tohum Heykeli', 'guzel' => 260, 'ozel' => 'fikri' ),
+            'h_rustem' => array( 'ad' => 'Altın Örs',      'guzel' => 260, 'ozel' => 'rustem' ),
+            'h_lale'   => array( 'ad' => 'Gökkuşağı Lale', 'guzel' => 260, 'ozel' => 'lale' ),
+            'h_pitir'  => array( 'ad' => 'Kalpli Posta Kutusu', 'guzel' => 260, 'ozel' => 'pitir' ),
+            'h_kemal'  => array( 'ad' => 'Köy Saati',      'guzel' => 260, 'ozel' => 'kemal' ),
+        ),
+        'alet' => array(
+            'ibrik' => array( 'ad' => 'Süzgeçli İbrik', 'bilgi' => 'Sulama daha uzun dayanır', 'fiyat' => array( 200, 1500, 8000 ),  'sev' => array( 3, 9, 18 ) ),
+            'capa'  => array( 'ad' => 'Çapa',           'bilgi' => 'Ot temizlerken daha çok odun ve taş', 'fiyat' => array( 150, 900, 5000 ), 'sev' => array( 2, 8, 16 ) ),
+            'orak'  => array( 'ad' => 'Orak',           'bilgi' => 'Hasatta fazladan ürün şansı', 'fiyat' => array( 400, 3000, 14000 ), 'sev' => array( 5, 12, 22 ) ),
+            'sepet' => array( 'ad' => 'Ambar',          'bilgi' => 'Daha çok ürün sığar', 'fiyat' => array( 300, 1800, 7000, 25000 ), 'sev' => array( 3, 8, 15, 24 ) ),
+        ),
+        'ambar'    => array( 60, 120, 250, 500, 1200 ),
+        'parsel'   => array( 40, 90, 160, 250, 360, 500, 660, 840, 1040, 1270, 1520, 1800, 2100, 2450, 2800, 3200, 3650, 4100, 4600, 5200, 5800, 6400, 7100, 7800, 8600, 9400, 10300, 11200, 12200, 13200 ),
+        'fiskiye'  => array( 'sev' => 10, 'taban' => 600, 'artis' => 250 ), // n. fıskiye = taban + artis*n
+        'ev'       => array(
+            array( 'ad' => 'Eski Kulübe',   'akce' => 0,     'odun' => 0,  'tas' => 0,  'guzel' => 0 ),
+            array( 'ad' => 'Boyalı Kulübe', 'akce' => 800,   'odun' => 10, 'tas' => 5,  'guzel' => 60 ),
+            array( 'ad' => 'Çiçekli Ev',    'akce' => 5000,  'odun' => 25, 'tas' => 20, 'guzel' => 180 ),
+            array( 'ad' => 'Çiftlik Evi',   'akce' => 18000, 'odun' => 50, 'tas' => 45, 'guzel' => 450 ),
+            array( 'ad' => 'Bahçe Köşkü',   'akce' => 60000, 'odun' => 90, 'tas' => 90, 'guzel' => 1200 ),
+        ),
+        'npc' => array(
+            'nine'   => array( 'ad' => 'Nine Sümbül',   'is' => 'Bahçenin eski sahibi', 'sever' => array( 'gul', 'recel', 'ekmek', 'marul' ),
+                'soz' => array( 'Toprağa iyi bak evladım, o da sana bakar.', 'Sulamayı unutma. Susuz fidan beklemeyi bilmez.', 'Ben gençken bu bahçede karpuzlar kafam kadardı!', 'Dilek Ağacı uyuyor. Onu ancak emek uyandırır.' ) ),
+            'fikri'  => array( 'ad' => 'Tohumcu Fikri', 'is' => 'Tohum dükkânı', 'sever' => array( 'havuc', 'domates', 'bal', 'turp' ),
+                'soz' => array( 'Tohum dediğin küçük bir söz. Sen ek, o tutar.', 'Haftanın gözde ürününü satarsan yüzde elli fazla alırsın!', 'Bir ekini çok biçersen ustalaşırsın. Ustanın malı değerli olur.', 'Seviye atladıkça çekmeceden yeni tohumlar çıkarıyorum.' ) ),
+            'rustem' => array( 'ad' => 'Usta Rüstem',   'is' => 'Nalbur ve yapı ustası', 'sever' => array( 'patates', 'peynir', 'odun', 'kek' ),
+                'soz' => array( 'İyi alet yarım iştir.', 'Fıskiye kurarsan o parseli bir daha elle sulamazsın.', 'Otları temizle, odunla taşı bana getirmene gerek yok, sana lazım olacak.', 'Ambar dolunca hasat bekler. Büyüt şunu.' ) ),
+            'lale'   => array( 'ad' => 'Çiçekçi Lale',  'is' => 'Süs dükkânı', 'sever' => array( 'aycicek', 'lavanta', 'gul', 'cilek' ),
+                'soz' => array( 'Güzel bahçede sebze bile gülümser.', 'Güzellik puanı arttıkça sattığın her şey değerlenir.', 'Komşuların bahçene bakıyor, haberin olsun.', 'Bir bank koy, arada otur da seyret.' ) ),
+            'pitir'  => array( 'ad' => 'Postacı Pıtır', 'is' => 'Siparişler', 'sever' => array( 'cilek', 'yumurta', 'kek', 'misir' ),
+                'soz' => array( 'Mektup var! Yani sipariş. Aynı şey.', 'Sipariş, pazardan çok daha iyi para eder.', 'Beğenmediğin siparişi geçebilirsin, küsmem.', 'Bugün köyde herkes senin ürünlerini konuşuyor.' ) ),
+            'kemal'  => array( 'ad' => 'Muhtar Kemal',  'is' => 'Günlük işler', 'sever' => array( 'bugday', 'sut', 'ekmek', 'kazak' ),
+                'soz' => array( 'Köyün işi bitmez, ama sen bugünlük üç tanesini yap yeter.', 'Şenlik yaklaşıyor. Bahçeler pırıl pırıl olmalı.', 'Ara vermek de serbest; ekinlerin seni bekler, kurumaz.', 'Senin bahçe eskiden köyün gözbebeğiydi.' ) ),
+        ),
+        'musteri' => array( 'Fırıncı Ayşe', 'Balıkçı Tufan', 'Öğretmen Defne', 'Terzi Nuri', 'Aşçı Zeytin', 'Çoban Efe', 'Kütüphaneci Mila', 'Saatçi Bora' ),
+        // Hikâye: hedef türleri n (sayaç), sev, hayvan, atolye, guzel
+        'bolum' => array(
+            array( 'ad' => 'Miras', 'soz' => 'Hoş geldin evladım! Bu bahçe artık senin. Otlar boyumu geçmiş... Hadi temizle, sür ve ilk turpları ek.',
+                'hedef' => array( array( 'n', 'temizle', 2, 'ot temizle' ), array( 'n', 'sur', 4, 'toprak sür' ), array( 'n', 'h_turp', 6, 'turp hasat et' ) ), 'akce' => 60, 'cig' => 3 ),
+            array( 'ad' => 'İlk Pazar', 'soz' => 'Turpların mis gibi! Ambarda bekletme, sat da cebin para görsün. Sonra yeni parsel al.',
+                'hedef' => array( array( 'n', 'hasat', 25, 'ekin hasat et' ), array( 'n', 'satis', 150, 'akçelik satış yap' ), array( 'n', 'parsel', 2, 'yeni parsel aç' ) ), 'akce' => 120, 'cig' => 3 ),
+            array( 'ad' => 'Postacının Çantası', 'soz' => 'Pıtır\'ın çantası sipariş dolu. Köy senin kim olduğunu öğrensin.',
+                'hedef' => array( array( 'n', 'teslim', 3, 'sipariş teslim et' ), array( 'sev', '', 4, 'seviyeye ulaş' ) ), 'akce' => 200, 'cig' => 4 ),
+            array( 'ad' => 'Kümes Şenleniyor', 'soz' => 'Sabahları gıdaklama duymayalı yıllar oldu. Bir tavuk al, buğdayla besle.',
+                'hedef' => array( array( 'hayvan', 'tavuk', 2, 'tavuk sahibi ol' ), array( 'n', 'h_yumurta', 5, 'yumurta topla' ), array( 'n', 'hediye', 3, 'komşuya hediye ver' ) ), 'akce' => 300, 'cig' => 5 ),
+            array( 'ad' => 'Değirmenin Sesi', 'soz' => 'Eski değirmenin taşı hâlâ sağlam. Rüstem kursun, un öğütelim.',
+                'hedef' => array( array( 'atolye', 'degirmen', 1, 'Değirmen kur' ), array( 'n', 'h_un', 5, 'un öğüt' ), array( 'sev', '', 8, 'seviyeye ulaş' ) ), 'akce' => 500, 'cig' => 6 ),
+            array( 'ad' => 'Güzel Bahçe', 'soz' => 'Sebze karın doyurur, çiçek gönül. Lale\'ye uğra, bahçeni süsle.',
+                'hedef' => array( array( 'guzel', '', 200, 'güzellik puanı topla' ), array( 'n', 'teslim', 15, 'sipariş teslim et' ) ), 'akce' => 800, 'cig' => 8 ),
+            array( 'ad' => 'Ekmek Kokusu', 'soz' => 'Fırından ekmek kokusu yükselsin, bütün köy kapına gelsin.',
+                'hedef' => array( array( 'atolye', 'firin', 1, 'Taş Fırın kur' ), array( 'n', 'h_ekmek', 8, 'ekmek pişir' ), array( 'sev', '', 12, 'seviyeye ulaş' ) ), 'akce' => 1500, 'cig' => 10 ),
+            array( 'ad' => 'Süt ve Bal', 'soz' => 'Şenlik sofrası süt ister, peynir ister. Ahırı şenlendir.',
+                'hedef' => array( array( 'hayvan', 'inek', 2, 'inek sahibi ol' ), array( 'n', 'h_peynir', 5, 'peynir yap' ), array( 'sev', '', 18, 'seviyeye ulaş' ) ), 'akce' => 4000, 'cig' => 12 ),
+            array( 'ad' => 'Şenlik Hazırlığı', 'soz' => 'Büyük Bahçe Şenliği kapıda! Köyün gözü sende.',
+                'hedef' => array( array( 'n', 'teslim', 60, 'sipariş teslim et' ), array( 'guzel', '', 1500, 'güzellik puanı topla' ), array( 'sev', '', 25, 'seviyeye ulaş' ) ), 'akce' => 10000, 'cig' => 20 ),
+            array( 'ad' => 'Dilek Ağacı', 'soz' => 'Son iş evladım: Şenlik Pastası. Ağacın dibine koy, bak neler olacak...',
+                'hedef' => array( array( 'n', 'h_pasta', 1, 'Şenlik Pastası yap' ), array( 'guzel', '', 3000, 'güzellik puanı topla' ), array( 'sev', '', 30, 'seviyeye ulaş' ) ), 'akce' => 25000, 'cig' => 50 ),
+        ),
+        // Günlük görev havuzu: sayaç, taban hedef, seviye başına artış, yazı
+        'gorev' => array(
+            array( 'hasat', 20, 3, 'ekin hasat et' ), array( 'sula', 15, 2, 'kere sula' ), array( 'ek', 20, 3, 'tohum ek' ),
+            array( 'teslim', 2, 0, 'sipariş teslim et' ), array( 'satis', 100, 80, 'akçelik satış yap' ), array( 'sur', 15, 1, 'toprak sür' ),
+        ),
+        // Başarımlar: sayaç, üç basamak, ad
+        'basar' => array(
+            'hasat'   => array( 100, 1000, 10000, 'Orakçı' ),
+            'sula'    => array( 100, 1000, 8000, 'Can Suyu' ),
+            'teslim'  => array( 10, 75, 400, 'Güvenilir Satıcı' ),
+            'satis'   => array( 2000, 50000, 1000000, 'Tüccar' ),
+            'uret'    => array( 10, 100, 600, 'Usta Eller' ),
+            'hayvanc' => array( 20, 150, 800, 'Hayvan Dostu' ),
+            'altin'   => array( 3, 25, 150, 'Altın Parmak' ),
+            'hediye'  => array( 5, 40, 150, 'İyi Komşu' ),
+            'temizle' => array( 25, 200, 1000, 'Ot Yolan' ),
+            'gorevgun' => array( 3, 20, 100, 'Muhtarın Gözdesi' ),
+        ),
+        'basar_cig' => array( 3, 8, 20 ),
+    );
+    return $v;
+}
